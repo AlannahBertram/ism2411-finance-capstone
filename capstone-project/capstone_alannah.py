@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import matplotlib.ticker as ticker
 
 Project_dir = Path(__file__).resolve().parent
 data_file = Project_dir / "data" / "capstone_finance.csv"
@@ -109,16 +110,26 @@ print(quarterly_profit)
 print("\nQuarter-over-Quarter Profit Change (%):")
 print(quarterly_profit.pct_change() * 100)
 
+# Create chart
 plt.figure(figsize=(10, 6))
 quarterly_profit.plot(kind="bar", color="steelblue")
+
 plt.title("Profit by Quarter")
 plt.xlabel("Quarter")
 plt.ylabel("Total Profit ($)")
 plt.xticks(rotation=45)
+
+# Display actual dollar amounts on the Y-axis
+plt.ticklabel_format(axis="y", style="plain")
+plt.gca().yaxis.set_major_formatter(
+    ticker.StrMethodFormatter('${x:,.0f}')
+)
+
 plt.tight_layout()
 plt.savefig("profit_by_quarter.png")
 plt.show()
 plt.close()
+
 
 # Question 2: Which region has the highest average loan amount?
 
